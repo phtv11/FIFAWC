@@ -1,4 +1,5 @@
 import { Router } from "express";
+import apiKeyAuth from "../middleware/auth";
 
 import {
     mintRTB,
@@ -8,8 +9,8 @@ import {
 
 const router = Router(); // Tạo một đối tượng Router để khai báo các API
 
-// Mint RTB
-router.post("/mint", mintRTB);
+// Mint RTB (protected)
+router.post("/mint", apiKeyAuth, mintRTB);
 
 // Chuyển nhượng RTB
 router.post("/transfer", transferRTB);

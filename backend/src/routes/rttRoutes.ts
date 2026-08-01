@@ -1,4 +1,5 @@
 import { Router } from "express";
+import apiKeyAuth from "../middleware/auth";
 
 import {
     issueTicket,
@@ -7,8 +8,8 @@ import {
 
 const router = Router();
 
-// Phát hành vé chính thức
-router.post("/issue", issueTicket);
+// Phát hành vé chính thức (protected)
+router.post("/issue", apiKeyAuth, issueTicket);
 
 // Lấy trạng thái RTT
 router.get("/status/:tokenId", getStatus);
